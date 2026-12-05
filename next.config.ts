@@ -58,6 +58,41 @@ const nextConfig: NextConfig = {
   },
 
   /**
+   * Markdown sürümleri (app/md/[[...path]]/route.ts, app/lib/siteMarkdown.ts)
+   * iki yoldan açılır:
+   *  1. `.md` uzantısı: `/index.md`, `/hizmetler.md`, `/blog/<slug>.md` …
+   *  2. İçerik pazarlığı: aynı HTML adresi `Accept: text/markdown` ile
+   *     istenirse Markdown döner (yapay zekâ ajanları böyle istiyor).
+   * `beforeFiles`: sayfa rotaları gerçekten var, sonraki aşamada onlar
+   * kazanırdı. Tarayıcılar `text/markdown` göndermediği için insan
+   * ziyaretçiler etkilenmez. Proxy yerine config: her istekte fonksiyon
+   * çalışmasın, eşleşme Vercel'in yönlendirme katmanında kalsın.
+   */
+  async rewrites() {
+    const PAGE = "hizmetler|hakkimda|iletisim|blog|kvkk";
+    const SLUG = "[a-z0-9-]+";
+    const wantsMarkdown = [
+      { type: "header" as const, key: "accept", value: "(.*)text/markdown(.*)" },
+    ];
+    return {
+      beforeFiles: [
+        { source: "/index.md", destination: "/md" },
+        { source: `/:page(${PAGE})\\.md`, destination: "/md/:page" },
+        { source: "/portfolyo/emlak-crm-pro.md", destination: "/md/portfolyo/emlak-crm-pro" },
+        { source: `/blog/:slug(${SLUG})\\.md`, destination: "/md/blog/:slug" },
+        { source: "/", has: wantsMarkdown, destination: "/md" },
+        { source: `/:page(${PAGE})`, has: wantsMarkdown, destination: "/md/:page" },
+        {
+          source: "/portfolyo/emlak-crm-pro",
+          has: wantsMarkdown,
+          destination: "/md/portfolyo/emlak-crm-pro",
+        },
+        { source: `/blog/:slug(${SLUG})`, has: wantsMarkdown, destination: "/md/blog/:slug" },
+      ],
+    };
+  },
+
+  /**
    * Brief §4: eski sitenin `/grafik-tasarim` sayfası `/portfolyo`'ya 301 ile
    * yönlendirilir — arama motorlarında biriken değer korunur.
    * `permanent: true` Next'te 308 üretir; brief açıkça 301 istediği için

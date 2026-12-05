@@ -135,3 +135,17 @@ export const SERVICES: readonly Service[] = [
     ],
   },
 ];
+
+/** Başlık cümle içinde: "DİJİTAL PAZARLAMA" → "Dijital Pazarlama". Başlıklar
+ * eyebrow'larda büyük basılıyor; JSON-LD, Markdown ve llms.txt'de cümle
+ * düzeni gerekiyor. `tr-TR` küçültme/büyütme I/İ'yi doğru çevirir; bağlaç
+ * "ve" küçük kalır. */
+export function serviceName(service: Pick<Service, "title">): string {
+  return service.title
+    .toLocaleLowerCase("tr-TR")
+    .split(" ")
+    .map((word) =>
+      word === "ve" ? word : word.charAt(0).toLocaleUpperCase("tr-TR") + word.slice(1),
+    )
+    .join(" ");
+}

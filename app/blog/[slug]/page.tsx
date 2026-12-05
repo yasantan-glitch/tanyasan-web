@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import JsonLd from "@/app/components/seo/JsonLd";
+import { PERSON_ID } from "@/app/content/site";
 import { NAV_CTA } from "@/app/components/nav/navLinks";
 import BlogRow from "@/app/blog/BlogRow";
 import {
@@ -106,7 +107,12 @@ export default async function BlogPostPage({ params }: PageProps) {
           inLanguage: "tr-TR",
           articleSection: categoryName(post.category),
           wordCount: post.wordCount,
-          author: { "@type": "Person", name: "Tan Yasan", url: `${SITE}/hakkimda` },
+          author: {
+            "@type": "Person",
+            "@id": PERSON_ID,
+            name: "Tan Yasan",
+            url: `${SITE}/hakkimda`,
+          },
           publisher: { "@id": `${SITE}/#business` },
           mainEntityOfPage: url,
         }}

@@ -1071,9 +1071,9 @@ Randevusuz ziyaret alan bir ajans ofisi olmadığı için gömülü harita burad
 işlevden çok dekor olurdu.
 
 **KVKK: onay kutusu değil, tek satır bilgi notu** (gönder butonunun altında).
-Tek amaçlı bir iletişim formunda zorunlu checkbox gereksiz sürtünme; ayrıca
-linklenecek bir aydınlatma metni henüz yok. `/kvkk` sayfası yazıldığında bu
-satır ona bağlanır.
+Tek amaçlı bir iletişim formunda zorunlu checkbox gereksiz sürtünme. Not,
+Aralık 2026'da yazılan `/kvkk` aydınlatma metnine bağlanıyor (metin:
+`app/content/kvkk.ts`; footer'da da bağlantı var).
 
 ### Eksik içerik — bilinçli boşluk
 

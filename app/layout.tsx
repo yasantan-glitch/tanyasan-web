@@ -75,6 +75,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${archivo.variable} ${instrumentSans.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <body className="surface-paper min-h-full flex flex-col relative">
+        {/* Kurumsal sayfa bağlantıları — ajanlar ve tarayıcılar "kim, hangi
+            koşullarla" sorusunu HTML'i taramadan buradan okur. React 19 <link>'i
+            <head>'e taşır. Markdown dizini: /llms.txt. */}
+        <link rel="about" href="/hakkimda" />
+        <link rel="privacy-policy" href="/kvkk" />
+        <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
         <SkipLink />
         {/* Yön bayrağı — yalnızca scroll imlecinin oku için (bkz. bileşen). */}
         <ScrollDirection />

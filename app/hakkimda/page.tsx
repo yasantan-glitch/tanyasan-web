@@ -3,9 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 
 import JsonLd from "@/app/components/seo/JsonLd";
+import { ABOUT_LEAD, CHAPTERS } from "@/app/content/about";
+import { BUSINESS_ID, PERSON_ID, SITE_URL } from "@/app/content/site";
 import { SOCIAL_LINKS } from "@/app/content/socialLinks";
 import { socialMetadata } from "@/app/lib/socialMetadata";
-
 
 const TITLE = "Tan Yasan: Antalya Grafik Tasarımcı ve Dijital Pazarlama Uzmanı";
 const DESCRIPTION =
@@ -34,46 +35,14 @@ export const metadata: Metadata = {
  * AÇILMAZ.
  */
 
-/**
- * Anlatı gövdesi. Paragraflar eski tanyasan.com/hakkimda sayfasından, "biz"
- * dilinde (kullanıcı onayladı — bkz. design-system §10). Yıl/kurum/ekip
- * verisi bu metinde de YOK, tarihli bir kilometre taşı rayı bu yüzden
- * kurulmadı — bölümler 01/02/03 ile numaralanıyor.
- */
-const CHAPTERS = [
-  {
-    id: "yol",
-    title: "YOL",
-    paragraphs: [
-      "Grafik tasarım ve pazarlamayı bütüncül bir yaklaşımla ele alıyoruz. Her marka için özgün, yaratıcı ve sonuç odaklı stratejiler oluşturarak hem dijital hem de fiziksel pazarda sürdürülebilir bir marka değeri inşa etmelerine yardımcı oluyoruz.",
-    ],
-  },
-  {
-    id: "yazilima-gecis",
-    title: "YAZILIMA GEÇİŞ",
-    paragraphs: [
-      "Kurumsal kimlik tasarımından baskı yönetimine, outdoor ve indoor reklam çalışmalarından Google ve Meta platformlarında stratejik kampanya yönetimine kadar kapsamlı pazarlama hizmetleri sunuyoruz. Zamanla bu hizmetlere yazılım geliştirmeyi de kattık — markaların süreçlerini dijitalleştiren, ölçeklenebilir sistemler kuruyoruz.",
-    ],
-    // Brief §5.2: emlakcrmpro.com bağlantısı SADECE vaka çalışması sayfasının
-    // sonunda yer alacak — buradaki hedef iç rota (/hizmetler ile aynı kural).
-    cta: { href: "/portfolyo/emlak-crm-pro", label: "Emlak CRM Pro'yu İncele" },
-  },
-  {
-    id: "bugun",
-    title: "BUGÜN",
-    paragraphs: [
-      "Amacımız, markanın bilinirliğini artırmak, hedef kitleye doğru temas noktaları üzerinden ulaşmak ve uzun vadeli marka değeri oluşturmaktır.",
-    ],
-  },
-] as const;
-
 const PERSON_JSON_LD = {
   "@context": "https://schema.org",
   "@type": "Person",
+  "@id": PERSON_ID,
   name: "Tan Yasan",
   jobTitle: "Grafik Tasarımcı ve Dijital Pazarlama Uzmanı",
-  url: "https://tanyasan.com/hakkimda",
-  image: "https://tanyasan.com/images/tan-yasan-portre.jpg",
+  url: `${SITE_URL}/hakkimda`,
+  image: `${SITE_URL}/images/tan-yasan-portre.jpg`,
   email: "tan@tanyasan.com",
   address: {
     "@type": "PostalAddress",
@@ -81,7 +50,17 @@ const PERSON_JSON_LD = {
     addressRegion: "Antalya",
     addressCountry: "TR",
   },
-  worksFor: { "@id": "https://tanyasan.com/#business" },
+  worksFor: { "@id": BUSINESS_ID },
+  knowsAbout: [
+    "Grafik tasarım",
+    "Kurumsal kimlik",
+    "Dijital pazarlama",
+    "Google Ads",
+    "Meta reklamları",
+    "Sosyal medya yönetimi",
+    "Web tasarımı",
+    "Yazılım geliştirme",
+  ],
   sameAs: SOCIAL_LINKS.map((link) => link.href),
 };
 
@@ -107,12 +86,7 @@ export default function HakkimdaPage() {
               TAN YASAN
             </h1>
             <p className="text-lead text-muted mt-8 max-w-(--container-prose)">
-              Yaklaşık 20 yıllık grafik tasarım ve dijital pazarlama
-              deneyimiyle markalara stratejik iletişim çözümleri geliştiren
-              bir tasarım ve marka yönetimi uzmanıyım. Farklı sektörlerde
-              Google Ads ve Meta reklam yönetimi, sosyal medya stratejileri
-              ve kurumsal iletişim projeleri tasarlayarak markaların büyüme
-              hedeflerine katkı sağladım.
+              {ABOUT_LEAD}
             </p>
           </div>
 
