@@ -106,7 +106,10 @@ export default function SiteFooter() {
           <div className="site-footer__credits">
             <BackToTop />
             <p className="site-footer__copy">
-              {year} © Tan Yasan. Tüm hakları saklıdır.
+              {year} © Tan Yasan. Tüm hakları saklıdır. ·{" "}
+              <Link href="/kvkk" rel="privacy-policy" className="underline underline-offset-4">
+                KVKK ve Gizlilik
+              </Link>
             </p>
             <div className="footer-socials">
               <span className="footer-socials__text" aria-hidden="true">

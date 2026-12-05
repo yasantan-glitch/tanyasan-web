@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import { useActionState, useEffect, useRef, type ReactNode } from "react";
 
@@ -176,12 +177,14 @@ export default function ContactForm({ aside }: { aside?: ReactNode }) {
           {pending ? "Gönderiliyor…" : "Mesajı Gönder"}
         </button>
         {/* KVKK: onay kutusu değil bilgi notu — tek amaçlı bir iletişim
-            formunda zorunlu checkbox gereksiz sürtünme. /kvkk sayfası
-            yazıldığında bu satır ona link olur. */}
+            formunda zorunlu checkbox gereksiz sürtünme. Ayrıntı /kvkk'da. */}
         <p className="form-note">
           Formu göndererek verdiğiniz bilgilerin yalnızca talebinize dönüş
           yapmak için işlenmesine izin vermiş olursunuz. Bilgiler üçüncü
-          kişilerle paylaşılmaz.
+          kişilerle paylaşılmaz.{" "}
+          <Link href="/kvkk" className="underline underline-offset-4">
+            KVKK Aydınlatma Metni
+          </Link>
         </p>
         {aside}
       </div>

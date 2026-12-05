@@ -4,7 +4,7 @@ import path from "node:path";
 import matter from "gray-matter";
 import { Marked } from "marked";
 
-import { SERVICES } from "@/app/content/services";
+import { SERVICES, serviceName } from "@/app/content/services";
 
 /**
  * Blog içeriğinin TEK KAYNAĞI: `content/blog/*.md`. CMS yok — Tan bir yazıyı
@@ -38,6 +38,9 @@ export interface BlogPost {
   category: (typeof SERVICES)[number];
   draft: boolean;
   html: string;
+  /** Ham Markdown gövdesi (front matter hariç) — llms-full.txt ve
+   * `Accept: text/markdown` yanıtları için (app/lib/siteMarkdown.ts). */
+  markdown: string;
   toc: BlogTocItem[];
   wordCount: number;
   readingMinutes: number;
@@ -164,6 +167,7 @@ function readPost(fileName: string): BlogPost {
     category,
     draft: data.draft === true,
     html,
+    markdown: content.trim(),
     toc,
     wordCount,
     readingMinutes: Math.max(1, Math.round(wordCount / WORDS_PER_MINUTE)),
@@ -191,18 +195,9 @@ export function getPostBySlug(slug: string): BlogPost | undefined {
   return getPublishedPosts().find((post) => post.slug === slug);
 }
 
-/** Kategori adı cümle içinde: SERVICES başlıkları büyük harf ("DİJİTAL
- * PAZARLAMA") — eyebrow'larda zaten büyük basılıyor, ama cümle içinde ve
- * JSON-LD'de "Dijital Pazarlama" olmalı. `tr-TR` küçültme/büyütme I/İ'yi
- * doğru çevirir; bağlaç "ve" küçük kalır. */
+/** Kategori adı cümle içinde ("Dijital Pazarlama") — bkz. `serviceName`. */
 export function categoryName(category: BlogPost["category"]): string {
-  return category.title
-    .toLocaleLowerCase("tr-TR")
-    .split(" ")
-    .map((word) =>
-      word === "ve" ? word : word.charAt(0).toLocaleUpperCase("tr-TR") + word.slice(1),
-    )
-    .join(" ");
+  return serviceName(category);
 }
 
 /** Yazının altındaki "Diğer yazılar": önce aynı kategoriden, sonra en

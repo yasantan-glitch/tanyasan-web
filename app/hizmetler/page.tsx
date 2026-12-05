@@ -6,6 +6,8 @@ import ServiceRail from "@/app/components/services/ServiceRail";
 import { railTiming } from "@/app/components/services/railTiming";
 import { SERVICES } from "@/app/content/services";
 import { SERVICE_MEDIA } from "@/app/content/serviceMedia";
+import JsonLd from "@/app/components/seo/JsonLd";
+import { breadcrumbNode, serviceNode } from "@/app/lib/schema";
 import { socialMetadata } from "@/app/lib/socialMetadata";
 
 /** Rayın durak/geçiş haritası ve panel başına koreografi menzilleri. Render
@@ -35,9 +37,20 @@ export const metadata: Metadata = {
  * layout.tsx zaten <main id="icerik"> sağlıyor — burada ikinci bir <main>
  * AÇILMAZ (/design-system'deki iç içe main bir hata, tekrarlanmıyor).
  */
+/** Altı hizmet ailesi, her biri kendi kalem kataloğuyla. Ajans düğümü
+ * anasayfada; burada yalnızca `provider` @id'siyle başvuruluyor. */
+const SERVICES_JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    ...SERVICES.map(serviceNode),
+    breadcrumbNode([{ name: "Hizmetler", path: "/hizmetler" }]),
+  ],
+};
+
 export default function HizmetlerPage() {
   return (
     <>
+      <JsonLd data={SERVICES_JSON_LD} />
       {/* Başlık bandı. Nav bu sayfada baştan solid ve position: fixed, yani
           akışta yer kaplamıyor — üst boşluğa nav yüksekliği elle eklenir. */}
       <section className="surface-ink surface-ink-deep px-(--spacing-gutter) pb-(--spacing-section-tight) pt-[calc(var(--nav-h)+var(--spacing-section))]">

@@ -24,6 +24,9 @@ import {
 
 import ShotTheme from "./ShotTheme";
 import ShotZoom from "./ShotZoom";
+import JsonLd from "@/app/components/seo/JsonLd";
+import { BUSINESS_ID, SITE_URL } from "@/app/content/site";
+import { breadcrumbNode } from "@/app/lib/schema";
 import { socialMetadata } from "@/app/lib/socialMetadata";
 
 const TITLE = "Emlak CRM Pro Vaka Çalışması: Emlak Ofisi Yazılımı";
@@ -123,9 +126,43 @@ function Shot({ shot, sizes }: { shot: CaseShot; sizes: string }) {
   );
 }
 
+/** Vaka çalışması (CreativeWork) + konusu olan yazılım. Ürünün kendi
+ * sayfası emlakcrmpro.com; burası yeteneği kanıtlayan vaka. */
+const CASE_URL = `${SITE_URL}/portfolyo/emlak-crm-pro`;
+const CASE_JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CreativeWork",
+      "@id": `${CASE_URL}#vaka`,
+      name: TITLE,
+      headline: TITLE,
+      description: DESCRIPTION,
+      url: CASE_URL,
+      inLanguage: "tr-TR",
+      creator: { "@id": BUSINESS_ID },
+      about: {
+        "@type": "SoftwareApplication",
+        name: "Emlak CRM Pro",
+        url: CASE_EXTERNAL.href,
+        applicationCategory: "BusinessApplication",
+        operatingSystem: "Web",
+        description: [...CASE_PARAGRAPHS, CASE_FIELD_NOTE].join(" "),
+        creator: { "@id": BUSINESS_ID },
+        featureList: CASE_MODULES.map((module) => module.title),
+      },
+    },
+    breadcrumbNode([
+      { name: "Portfolyo", path: "/portfolyo" },
+      { name: "Emlak CRM Pro", path: "/portfolyo/emlak-crm-pro" },
+    ]),
+  ],
+};
+
 export default function EmlakCrmProPage() {
   return (
     <>
+      <JsonLd data={CASE_JSON_LD} />
       {/* 1 — Başlık. Metin anasayfa bant 3'ün (brief §5.2) aynısı. Masaüstünde
           sol sütun: başlık + iki paragraf alt alta; sağ sütun: açılış görseli.
           ≤860px'te tek sütun, eski sıra (başlık → metin → görsel). */}
