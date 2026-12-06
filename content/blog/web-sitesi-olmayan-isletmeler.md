@@ -75,7 +75,7 @@ En iyi sonuç ikisi birlikte çalıştığında gelir. Profilinizdeki bağlantı
 - **Hiç güncellenmemek:** Eski fiyatlar, artık verilmeyen hizmetler, yıllar önce bitmiş kampanyalar. Güncel olmayan bir site, sitesi olmamaktan daha kötü bir izlenim bırakabilir.
 - **Alan adının ve barındırmanın kimde olduğunu bilmemek:** Alan adı işletmenin değil de siteyi yapan kişinin adına kayıtlıysa, ileride siteyi taşımak veya değiştirmek zorlaşır. Bu bilgilerin ve giriş erişimlerinin sizde olduğundan emin olun.
 
-Web tasarımı tarafında nasıl çalıştığımızı ve hangi tür siteler kurduğumuzu [hizmetlerimiz](/hizmetler#web) sayfasında inceleyebilirsiniz.
+Web tasarımı tarafında nasıl çalıştığımızı ve hangi tür siteler kurduğumuzu [hizmetlerimiz](/hizmetler#web) ve [Antalya web tasarım](/antalya-web-tasarim) sayfalarında inceleyebilirsiniz.
 
 ## Nereden başlamalı? Kısa kontrol listesi
 

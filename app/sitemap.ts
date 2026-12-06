@@ -8,6 +8,10 @@ const BASE = "https://tanyasan.com";
 const STATIC_ROUTES = [
   "/",
   "/hizmetler",
+  "/antalya-grafik-tasarim",
+  "/antalya-web-tasarim",
+  "/antalya-kurumsal-kimlik",
+  "/antalya-logo-tasarim",
   "/portfolyo",
   "/portfolyo/emlak-crm-pro",
   "/hakkimda",

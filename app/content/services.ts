@@ -37,7 +37,8 @@ export interface Service {
   /** Kalan paragraflar. */
   body: string[];
   /**
-   * Yalnızca yazılım kaleminde. Brief §5.2 net: emlakcrmpro.com bağlantısı
+   * Yazılım kaleminde vaka çalışması; grafik ve web kalemlerinde ilgili
+   * Antalya hizmet sayfası. Brief §5.2 net: emlakcrmpro.com bağlantısı
    * SADECE vaka çalışması sayfasının sonunda, küçük bir bağlantı olarak yer
    * alacak — bu yüzden buradaki hedef iç rota, dış domain değil.
    */
@@ -61,6 +62,7 @@ export const SERVICES: readonly Service[] = [
       "Ambalaj & Etiket",
       "Outdoor, Tabela & Totem",
     ],
+    cta: { href: "/antalya-grafik-tasarim", label: "Antalya Grafik Tasarım" },
   },
   {
     id: "dijital",
@@ -87,6 +89,7 @@ export const SERVICES: readonly Service[] = [
       "Kurduğumuz siteler mobilde hızlı açılır, arama motorlarında bulunur ve siz içeriği kendiniz güncelleyebilirsiniz.",
     ],
     items: ["Kurumsal Web Sitesi", "E-ticaret Sitesi", "Mobil Uygulama Tasarımı"],
+    cta: { href: "/antalya-web-tasarim", label: "Antalya Web Tasarım" },
   },
   {
     id: "yazilim",

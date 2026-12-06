@@ -79,4 +79,4 @@ Farklı sektörlerden markalar için yaptığım logo ve kurumsal kimlik çalı�
 
 Kurumsal kimlik, işletmenizin görünen yüzü ve müşterinizle kurduğu ilk iletişimdir. Küçük bir işletme için doğru kurulmuş bir kimlik; güven, tanınırlık ve uzun vadede ciddi bir zaman ve maliyet tasarrufu demektir.
 
-Markanız için yeni bir kurumsal kimlik oluşturmak ya da mevcut kimliğinizi yenilemek istiyorsanız [hizmetlerime](/hizmetler) göz atabilir veya [iletişim](/iletisim) sayfasından bana ulaşabilirsiniz.
+Markanız için yeni bir kurumsal kimlik oluşturmak ya da mevcut kimliğinizi yenilemek istiyorsanız [Antalya kurumsal kimlik tasarımı](/antalya-kurumsal-kimlik) sayfama ve [hizmetlerime](/hizmetler) göz atabilir veya [iletişim](/iletisim) sayfasından bana ulaşabilirsiniz.
